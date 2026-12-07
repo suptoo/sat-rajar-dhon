@@ -1,0 +1,4 @@
+# Generated build output and local tooling
+/dist/
+/node_modules/
+/.wrangler/

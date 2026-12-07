@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100b21">
+  <meta name="description" content="Play Guptodhon: Hidden Treasure, a side-scrolling adventure through Patalpuri.">
+  <title>Guptodhon — Hidden Treasure</title>
+  <link rel="preload" href="assets/characters/arindam.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Guptodhon home"><span class="brand-mark">✦</span> GUPTODHON <span class="brand-divider">/</span> <span class="brand-sub">HIDDEN TREASURE</span></a>
+      <div class="chapter-pill"><span class="status-dot"></span> CHAPTER 01 <span class="pill-divider">·</span> PATALPURI</div>
+    </header>
+
+    <section class="game-frame" aria-label="Game">
+      <canvas id="game" width="1280" height="720" aria-label="Guptodhon side scrolling game. Use A and D to move, W to jump, Space to attack."></canvas>
+      <div class="frame-shine" aria-hidden="true"></div>
+      <div class="touch-controls" aria-label="Touch game controls">
+        <div class="touch-cluster movement">
+          <button class="touch-btn" data-hold="left" aria-label="Move left">◀</button>
+          <button class="touch-btn" data-hold="right" aria-label="Move right">▶</button>
+          <button class="touch-btn jump-btn" data-hold="jump" aria-label="Jump">↑</button>
+          <button class="touch-btn sprint-btn" data-hold="sprint" aria-label="Sprint">»</button>
+        </div>
+        <div class="touch-cluster action-cluster">
+          <button class="touch-btn attack-btn" data-tap="attack" aria-label="Sword attack">⚔</button>
+          <button class="touch-btn magic-btn" data-tap="lightning" aria-label="Lightning attack">ϟ</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footerbar">
+      <div class="controls-legend"><span><kbd>A</kbd><kbd>D</kbd> MOVE</span><span><kbd>SHIFT</kbd> RUN</span><span><kbd>W</kbd> JUMP</span><span><kbd>SPACE</kbd> SWORD</span><span><kbd>Z</kbd> LIGHTNING <i>(WAND)</i></span></div>
+      <div class="footer-note"><span class="key-hint">ENTER</span> BEGIN / CONTINUE <span class="footer-divider">·</span> <span class="key-hint">R</span> RESTART</div>
+    </footer>
+    <p class="sr-only" id="live-status" aria-live="polite">Game ready. Press Enter to begin.</p>
+  </main>
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>
