@@ -1,3 +1,7 @@
+# Cloudflare Pages configuration.
+# Deploy with:  npm run deploy   (runs the build first, then `wrangler pages deploy dist`)
+# Dashboard alternative: framework preset "None", build command `npm run build`,
+# output directory `dist`, project root = repository root.
 name = "guptodhon-hidden-treasure"
-compatibility_date = "2026-12-07"
 pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-08"

@@ -14,6 +14,7 @@ const mime = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
+  '.txt': 'text/plain; charset=utf-8',
 };
 const port = Number(process.env.PORT || 4173);
 
@@ -26,7 +27,7 @@ createServer(async (req, res) => {
   }
   try {
     const body = await readFile(file);
-    res.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+    res.writeHead(200, { 'Content-Type': mime[extname(file)] || (file.endsWith('_headers') ? 'text/plain; charset=utf-8' : 'application/octet-stream'), 'Cache-Control': 'no-cache' });
     res.end(body);
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Not found');
