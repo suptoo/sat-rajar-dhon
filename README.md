@@ -1,57 +1,157 @@
 # Guptodhon — Hidden Treasure
 
-A fully JavaScript, browser-playable side-scrolling action adventure. The current playable chapter is **Level 1: Patalpuri**. It includes the opening “Chiching Phank” scene, bees, underworld warriors, Khokkhos, spike pits, falling blocks, and three boss fights: the Demon, the Witch, and King Rammohan. Defeating the king awards the Golden Wand and completes this chapter; the Seven Seas and Mayapuri chapters are not included yet.
+A complete, browser-playable side-scrolling action adventure, built as a static site for
+**Cloudflare Pages**. No accounts, servers, databases, analytics, external fonts, or
+third-party art requests: the whole chapter runs in the visitor's browser from static files.
 
-The game is a static site designed for **Cloudflare Pages**: gameplay runs entirely in each visitor's browser, with no login, account, database, server function, analytics, or external art/font/audio requests. Canvas-drawn environments/UI and three optimized local WebP character cutouts are bundled with the code. `npm run build` creates a deploy-ready `dist/` and enforces a 100 KB compressed initial-payload budget. Characters use shaded, articulated human proportions with animated gait and hit reactions. Gameplay runs at a fixed 60 Hz with acceleration, momentum, air control, variable-height jumps, coyote time, jump buffering, knockback, platforms, and AABB collision; the camera eases behind Arindam.
+The playable chapter is **Chapter 01 — Patalpuri**: an underground descent through four
+distinct zones, three boss fights, falling-block traps, spike pits, chasms, checkpoints and
+a final Golden Wand that ends the chapter. Chapters 02 (Seven Seas) and 03 (Mayapuri) are
+teased on the title screen but not yet playable.
 
-## Run the game
+---
 
-Requires Node.js 18 or newer. From the project folder:
+## Quick start
 
-```sh
-npm start
-```
-
-Then open **http://localhost:4173**. On Windows, run the same command in PowerShell. The local server serves `dist/` after a build, otherwise the source files.
-
-## Publish on Cloudflare Pages
-
-### Connect this repository in the dashboard
-
-1. In Cloudflare, create a **Pages** project and connect this Git repository.
-2. Choose **None** as the framework preset and use the repository root as the project root.
-3. Set the build command to `npm run build` and the build output directory to `dist`.
-4. Leave environment variables empty and deploy. `wrangler.toml` already declares the Pages output directory.
-
-### Deploy from a terminal
+Requires Node.js 18+ (no npm install needed to play).
 
 ```sh
-npm run deploy:pages
+npm start          # builds dist/ and serves it at http://localhost:4173
 ```
 
-This builds `dist/` and invokes the **Pages-specific** Wrangler command. Do not use `npx wrangler deploy` for this project: that is the Workers deploy command and expects a Worker/static-assets configuration, not a Pages output directory. The generated site is static HTML, CSS, JavaScript, and WebP art; Pages does not run the Node preview server. `_headers` adds basic browser security headers. The build reports its compressed payload size and fails if the initial HTML/CSS/JS exceeds the 100 KB gzip budget. There are no third-party assets to download, no server-side compute per player, and no sign-in flow. A deployment cannot guarantee an exact download time for every connection, but the small payload is budgeted to load quickly even on slower networks.
+Then open <http://localhost:4173>.
+
+```sh
+npm test           # headless playthrough test (finishes the chapter in simulation)
+npm run build      # build dist/ + verify payload budget and module graph
+```
+
+---
+
+## Deploy to Cloudflare Pages
+
+### Option A — Wrangler CLI (one command)
+
+```sh
+npm install        # installs wrangler (the only dev dependency)
+npm run deploy     # runs the build, then `wrangler pages deploy dist`
+```
+
+The first run prompts you to log in to Cloudflare. The project name is declared in
+`wrangler.toml` (`guptodhon-hidden-treasure`), and `wrangler.toml` also sets
+`pages_build_output_dir = "./dist"`.
+
+### Option B — Connect the Git repository (dashboard)
+
+1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Pick this repository.
+3. Framework preset: **None**.
+4. Build command: `npm run build`.
+5. Build output directory: `dist`.
+6. Deploy. Environment variables are not required.
+
+### What gets deployed
+
+`npm run build` produces a self-contained `dist/`:
+
+```
+index.html 404.html robots.txt _headers style.css
+src/*.js                    ES modules (game, level, entities, art, audio)
+assets/characters/*.webp    three local character cutouts
+```
+
+The build also:
+
+- fails if the gzipped initial payload exceeds **100 KB** (currently ~77 KB),
+- fails if any ES-module import points at a file that was not shipped,
+- prints the full list of shipped files so deploy logs are auditable.
+
+`_headers` adds security headers and cache policy; `wrangler.toml` pins the compatibility
+date. Pages does **not** run `server.mjs` — that file exists only for local preview.
+
+> Note: use `wrangler pages deploy`, not `wrangler deploy`. The latter is the Workers
+> command and expects a Worker/static-assets config, not a Pages output directory.
+
+---
 
 ## Controls
 
-- **A / D** or **← / →** — move with momentum
-- **Shift** — sprint
-- **W** or **↑** — jump (tap for a short hop, hold for a higher jump)
-- **Space** — sword attack
-- **Z** — lightning after getting the Golden Wand (cooldown applies)
-- **Enter** or click — begin / continue dialogue
-- **R** — return to the title screen from Game Over or Level Complete
-- **Escape** — browser convention; close the tab to leave
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Move | **A / D** or **← / →** | ◀ ▶ |
+| Sprint | **Shift** | » |
+| Jump (hold for height) | **W** or **↑** | ↑ |
+| Sword combo (3-hit) | **Space** or **J** | ⚔ |
+| Lightning (needs the Wand) | **Z** or **K** | ϟ |
+| Continue / confirm | **Enter** or tap | tap |
+| Pause | **Esc** or **P** | ❚❚ |
+| Mute | **M** | ♪ toolbar button |
+| Back to title | **R** | — |
 
-Touch controls appear on mobile: left, right, jump, sprint, sword, and lightning.
+Mobile layouts get on-screen controls automatically; the canvas letterboxes to 16:9.
+
+---
+
+## Gameplay
+
+- **Fixed 60 Hz simulation** with acceleration, momentum, air control, variable-height
+  jumps, coyote time and jump buffering.
+- **One-way floating slabs**, so overhead ledges never block the walkway.
+- **Three-hit sword combo** with a finisher that also knocks enemies back and shakes the
+  camera.
+- **Enemies with real AI**: hive bees swoop at chest height, armoured warriors lunge,
+  khokkhos charge. They leash to their own stretch of the level instead of following you
+  across the map.
+- **Three bosses** with wind-up telegraphs, rage phases under 50% health, and distinct
+  patterns (demon bruiser, witch zoner, king hybrid). Arena gates seal during the fight.
+- **Checkpoints (lanterns)** heal you and save progress to `localStorage`; the end screen
+  resumes from the last lantern. Clearing the chapter clears the save.
+- **Traps with matching hitboxes**: falling stone blocks warn, drop and reset on a cycle;
+  spike pits and bottomless chasms cost health and restore you to safe ground.
+- **Synthesized audio**: an ambient dungeon loop plus hit/hurt/pickup/boss cues generated
+  with the Web Audio API. No audio files are shipped, and audio stays muted until the
+  first user gesture (browser autoplay rules).
+
+---
 
 ## Project structure
 
-- `index.html` — browser entry, canvas, touch controls, and game shell.
-- `style.css` — responsive page and game-frame styling.
-- `src/game.js` — game logic, physics, and rendering, including `Game`, `Player`, `Enemy`, `Bee`, `Warrior`, `Khokkhos`, `Boss`, and `Projectile` classes.
-- `assets/characters/*.webp` — optimized local character art for Arindam, the Demon, and the Witch; loaded from the same Pages origin.
-- `build.mjs` — copies the static site to `dist/` and checks the compressed initial-payload budget.
-- `wrangler.toml` — Cloudflare Pages project/output configuration.
-- `_headers` — cache/security response headers for Pages.
-- `server.mjs` — zero-dependency local preview server bound to `0.0.0.0`; not used by Pages.
-- `package.json` — build and preview scripts; no npm packages are required.
+```
+index.html            Browser shell: canvas, touch controls, toolbar
+style.css             Responsive frame, HUD chrome, mobile touch layout
+build.mjs             Static build + payload budget + import-integrity check
+server.mjs            Zero-dependency local preview server (not used by Pages)
+wrangler.toml         Cloudflare Pages project/output configuration
+_headers              Pages response headers
+tests/smoke.mjs       Headless full-chapter playthrough test
+src/
+  main.js             Canvas boot, input mapping, fixed-timestep loop
+  game.js             Game states, combat, bosses, traps, checkpoints, render order
+  entities.js         Player, enemies, bosses, projectiles, pickups
+  level.js            Patalpuri layout: zones, platforms, spikes, gaps, waves, bosses
+  config.js           Tuning constants, math helpers, formatting
+  audio.js            Web Audio synth music + SFX
+  fx.js               Particle system
+  art/
+    characters.js     Hand-drawn humanoids/fighters + optional WebP cutouts
+    scenery.js        Parallax backgrounds, tiles, props, traps, effects
+    hud.js            HUD, menu, dialogue, pause, end screens
+assets/characters/    Arindam, Demon and Witch cutouts (local WebP)
+```
+
+The game degrades gracefully: if a WebP cutout cannot load, a fully vector-drawn character
+is used instead, so nothing ships as a blank sprite.
+
+---
+
+## Story
+
+Princess Mayabati was carried off by the Maya Pori fairies. Only the Golden Wand — buried
+with **King Rammohan** in the underworld of **Patalpuri** — can open the road to Mayapuri.
+Prince **Arindam** descends through the Sunken Gate, the Royal Palace, the Trap Hall and
+Rammohan's Keep to take it back.
+
+## License
+
+No license file is included in this repository. Treat the code and art as all rights
+reserved until one is added.

@@ -1,11 +1,21 @@
 {
   "name": "guptodhon-hidden-treasure",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
+  "description": "Guptodhon: Hidden Treasure — a static, browser-playable action adventure for Cloudflare Pages.",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "node build.mjs",
-    "deploy:pages": "npm run build && npx wrangler pages deploy dist --project-name guptodhon-hidden-treasure",
-    "start": "node server.mjs"
+    "test": "node tests/smoke.mjs",
+    "start": "node build.mjs && node server.mjs",
+    "preview": "node build.mjs && node server.mjs",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name guptodhon-hidden-treasure --branch main",
+    "deploy:pages": "npm run deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.0"
   }
 }

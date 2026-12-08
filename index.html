@@ -4,20 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#100b21">
-  <meta name="description" content="Play Guptodhon: Hidden Treasure, a side-scrolling adventure through Patalpuri.">
+  <meta name="description" content="Play Guptodhon: Hidden Treasure — a side-scrolling action adventure through the underworld of Patalpuri. A playable chapter of Prince Arindam's quest.">
+  <meta name="color-scheme" content="dark">
   <title>Guptodhon — Hidden Treasure</title>
   <link rel="preload" href="assets/characters/arindam.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="src/main.js" as="script" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="app-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Guptodhon home"><span class="brand-mark">✦</span> GUPTODHON <span class="brand-divider">/</span> <span class="brand-sub">HIDDEN TREASURE</span></a>
-      <div class="chapter-pill"><span class="status-dot"></span> CHAPTER 01 <span class="pill-divider">·</span> PATALPURI</div>
+      <div class="topbar-actions">
+        <div class="chapter-pill"><span class="status-dot"></span> CHAPTER 01 <span class="pill-divider">·</span> PATALPURI</div>
+        <button class="icon-btn" id="mute-btn" type="button" aria-label="Toggle sound" title="Toggle sound (M)">♪</button>
+        <button class="icon-btn" id="fullscreen-btn" type="button" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+      </div>
     </header>
 
     <section class="game-frame" aria-label="Game">
-      <canvas id="game" width="1280" height="720" aria-label="Guptodhon side scrolling game. Use A and D to move, W to jump, Space to attack."></canvas>
+      <canvas id="game" width="1280" height="720" aria-label="Guptodhon side-scrolling game. Use A and D to move, W to jump, Space to attack, Z for lightning after finding the wand." tabindex="-1"></canvas>
       <div class="frame-shine" aria-hidden="true"></div>
       <div class="touch-controls" aria-label="Touch game controls">
         <div class="touch-cluster movement">
@@ -29,16 +35,29 @@
         <div class="touch-cluster action-cluster">
           <button class="touch-btn attack-btn" data-tap="attack" aria-label="Sword attack">⚔</button>
           <button class="touch-btn magic-btn" data-tap="lightning" aria-label="Lightning attack">ϟ</button>
+          <button class="touch-btn pause-btn" data-tap="pause" aria-label="Pause">❚❚</button>
         </div>
       </div>
     </section>
 
     <footer class="footerbar">
-      <div class="controls-legend"><span><kbd>A</kbd><kbd>D</kbd> MOVE</span><span><kbd>SHIFT</kbd> RUN</span><span><kbd>W</kbd> JUMP</span><span><kbd>SPACE</kbd> SWORD</span><span><kbd>Z</kbd> LIGHTNING <i>(WAND)</i></span></div>
-      <div class="footer-note"><span class="key-hint">ENTER</span> BEGIN / CONTINUE <span class="footer-divider">·</span> <span class="key-hint">R</span> RESTART</div>
+      <div class="controls-legend">
+        <span><kbd>A</kbd><kbd>D</kbd> MOVE</span>
+        <span><kbd>SHIFT</kbd> RUN</span>
+        <span><kbd>W</kbd> JUMP</span>
+        <span><kbd>SPACE</kbd> SWORD COMBO</span>
+        <span><kbd>Z</kbd> LIGHTNING <i>(WAND)</i></span>
+      </div>
+      <div class="footer-note">
+        <span class="key-hint">ENTER</span> CONTINUE <span class="footer-divider">·</span>
+        <span class="key-hint">ESC</span> PAUSE <span class="footer-divider">·</span>
+        <span class="key-hint">M</span> SOUND <span class="footer-divider">·</span>
+        <span class="key-hint">R</span> TITLE
+      </div>
     </footer>
     <p class="sr-only" id="live-status" aria-live="polite">Game ready. Press Enter to begin.</p>
+    <noscript><p class="noscript">Guptodhon needs JavaScript enabled to run.</p></noscript>
   </main>
-  <script type="module" src="src/game.js"></script>
+  <script type="module" src="src/main.js"></script>
 </body>
 </html>
